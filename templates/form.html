@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block body %}<h1>ANDIJON ECO LINE</h1><h2 style="text-align:center">NOMZODNING ANKETASI</h2><p class="muted">Iltimos, ma'lumotlarni to'g'ri va to'liq kiriting.</p>{% if error %}<p class="error">{{error}}</p>{% endif %}<form method="post" action="/submit">
+<div class="section"><h3>I. SHAXSIY MA'LUMOTLAR</h3>
+<label>F.I.Sh. *</label><input name="full_name" required>
+<label>Kutilayotgan lavozim</label><input name="position">
+<div class="grid"><div><label>Tug'ilgan sana</label><input type="date" name="birth_date"></div><div><label>Bo'y/vazn</label><input name="height_weight"></div></div>
+<label>Millat</label><input name="nationality">
+<div class="grid"><div><label>Telefon raqami *</label><input name="phone" placeholder="+998..." required><label>Qo'shimcha telefon</label><input name="home_phone"></div><div><label>Yashash manzili</label><textarea name="address"></textarea></div></div>
+<label>Oilaviy ahvol</label><select name="family_status"><option value="">Tanlang</option><option>Bo'ydoq</option><option>Oilali</option><option>Ajrashgan</option></select>
+<label>Jinoiy yoki ma'muriy javobgarlikka tortilganmisiz?</label><select name="criminal_admin"><option value="">Tanlang</option><option>Yo'q</option><option>Ha</option></select>
+<label>Sog'ligingiz sababli tibbiy muassasalarda ro'yxatda turasizmi?</label><select name="medical_registry"><option value="">Tanlang</option><option>Yo'q</option><option>Ha</option></select>
+<label>Smenali jadvalda ishlashga tayyormisiz?</label><select name="shift_ready"><option value="">Tanlang</option><option>Ha</option><option>Yo'q</option></select></div>
+<div class="section"><h3>II. TA'LIM</h3><p class="muted">Har bir ta'lim bosqichi uchun tegishli ma'lumotlarni kiriting.</p>
+{% for n in [1,2] %}<h4>{{n}}-ta'lim</h4><div class="grid"><div><label>Boshlangani</label><input name="education_{{n}}_start" placeholder="Yil yoki sana"></div><div><label>Tugagani</label><input name="education_{{n}}_end" placeholder="Yil yoki sana"></div></div><label>Tashkilot nomi</label><input name="education_{{n}}_org"><label>Diplom bo'yicha mutaxassisligi</label><input name="education_{{n}}_specialty">{% endfor %}
+<label>Tillarni bilish darajasi</label><input name="languages" placeholder="O'zbek, rus va boshqa tillar">
+<label>Kompyuterni bilish darajasi</label><input name="computer_skills" placeholder="Word, Excel va boshqalar"></div>
+<div class="section"><h3>III. AVVALGI ISH TAJRIBASI</h3>{% for n in [1,2,3] %}<h4>{{n}}-ish joyi</h4><label>Ish davri (boshlanish–tugash)</label><input name="job_{{n}}_period"><label>Kompaniya nomi</label><input name="job_{{n}}_company"><label>Lavozim</label><input name="job_{{n}}_position"><label>Ketish sabablari</label><input name="job_{{n}}_reason">{% endfor %}</div>
+<div class="section"><h3>IV. QO'SHIMCHA MA'LUMOTLAR</h3><label>Kutilayotgan ish haqi darajasi</label><input name="salary_expectation"><label>Vakansiya haqida qayerdan bildingiz?</label><select name="vacancy_source"><option value="">Tanlang</option><option>Internet</option><option>Tanishlar</option><option>Plakat/varaqa/banner</option></select></div>
+<div class="section"><h3>V. SHAXSIY MA'LUMOTLARGA ROZILIK</h3><p>Ma'lumotlaringizdan ishga qabul qilish jarayonida foydalanish bo'yicha tashkilot taqdim etgan rozilik shartlarini o'qib chiqing.</p><label style="font-weight:400"><input type="checkbox" name="consent" value="yes" required style="width:auto"> Shaxsga doir ma'lumotlarimga ishlov berilishiga roziman. *</label></div>
+<p class="muted">* Belgilangan maydonlar majburiy.</p><button type="submit">Anketani yuborish</button></form>{% endblock %}
